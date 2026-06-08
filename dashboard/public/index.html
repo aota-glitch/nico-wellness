@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>nico-wellness 記事ダッシュボード</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+    <header class="nico-header">
+        <h1>nico-wellness <span class="nico-header__badge">記事 Dashboard</span></h1>
+        <p class="nico-header__sub">記事執筆ワークフローと JSON-LD 構造化データの管理</p>
+    </header>
+
+    <main class="nico-main">
+        <!-- 概要 -->
+        <section class="nico-section">
+            <h2 class="nico-section__title">概要</h2>
+            <div class="nico-stats" id="stats">
+                <div class="nico-stat">
+                    <span class="nico-stat__label">公開中</span>
+                    <span class="nico-stat__value" data-stat="publish">…</span>
+                </div>
+                <div class="nico-stat">
+                    <span class="nico-stat__label">下書き</span>
+                    <span class="nico-stat__value" data-stat="draft">…</span>
+                </div>
+                <div class="nico-stat">
+                    <span class="nico-stat__label">監修待ち</span>
+                    <span class="nico-stat__value" data-stat="pending">…</span>
+                </div>
+                <div class="nico-stat">
+                    <span class="nico-stat__label">JSON-LD 設定済み</span>
+                    <span class="nico-stat__value" data-stat="with_jsonld">…</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI 下書き生成 -->
+        <section class="nico-section">
+            <h2 class="nico-section__title">AI 下書き生成</h2>
+            <div class="nico-tool">
+                <p class="nico-meta">トピックを入力して下書きを生成します。Mac mini 上の Claude Code が記事を執筆し、WordPress に <strong>下書き(draft)</strong> として投入します。完了まで数分。</p>
+                <div class="nico-tool__row">
+                    <input type="text" id="draft-topic" class="nico-input" placeholder="例: マウスピース矯正とワイヤー矯正の違い">
+                </div>
+                <button id="btn-gen-draft" class="nico-button nico-button--primary">下書きを生成</button>
+                <div id="draft-result" class="nico-tool__result"></div>
+            </div>
+            <h3 class="nico-section__sub">生成ジョブの状態</h3>
+            <div id="gen-status"><p class="nico-meta">読み込み中…</p></div>
+        </section>
+
+        <!-- 記事一覧 -->
+        <section class="nico-section">
+            <h2 class="nico-section__title">記事一覧（直近 20 件）</h2>
+            <table class="nico-table" id="articles">
+                <thead>
+                    <tr>
+                        <th>更新</th>
+                        <th>タイトル</th>
+                        <th>ステータス</th>
+                        <th>JSON-LD</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td colspan="5" class="nico-table__loading">読み込み中…</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- JSON-LD エディタ -->
+        <section class="nico-section" id="jsonld-editor" hidden>
+            <h2 class="nico-section__title">JSON-LD 編集 — <span id="editor-title"></span></h2>
+            <p class="nico-meta">
+                <a id="editor-permalink" href="#" target="_blank" rel="noopener">記事を開く ↗</a> ／
+                <a id="editor-edit" href="#" target="_blank" rel="noopener">WP 編集画面 ↗</a>
+            </p>
+            <div class="nico-tool__row">
+                <button id="btn-gen-jsonld" class="nico-button nico-button--ghost">LLM で生成（Mac mini）</button>
+                <button id="btn-close-editor" class="nico-button nico-button--ghost">閉じる</button>
+            </div>
+            <textarea id="jsonld-text" class="nico-textarea" spellcheck="false" rows="16" placeholder='{ "@context": "https://schema.org", "@type": "Article", ... }'></textarea>
+            <p id="jsonld-validate" class="nico-meta"></p>
+            <button id="btn-save-jsonld" class="nico-button nico-button--primary">この記事に保存</button>
+            <div id="jsonld-save-result" class="nico-tool__result"></div>
+        </section>
+
+        <!-- 関連リンク -->
+        <section class="nico-section nico-section--links">
+            <h2 class="nico-section__title">関連リンク</h2>
+            <ul class="nico-links">
+                <li><a href="https://nico-wellness.com/wp-admin/edit.php" target="_blank" rel="noopener">WP 管理画面（投稿） ↗</a></li>
+                <li><a href="https://nico-wellness.com/article/" target="_blank" rel="noopener">記事一覧（公開） ↗</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="nico-footer">
+        <p>nico-wellness 記事 Dashboard / 株式会社eggside / 最終リフレッシュ: <span id="refresh-time">—</span></p>
+    </footer>
+
+    <script src="/assets/app.js"></script>
+</body>
+</html>

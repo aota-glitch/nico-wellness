@@ -1,0 +1,174 @@
+/* nico-wellness 記事 Dashboard — minimal vanilla CSS (doctorside 流用) */
+* { box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+    margin: 0;
+    background: #f5f7fa;
+    color: #222;
+    line-height: 1.6;
+}
+
+.nico-header {
+    background: #e26a8d;
+    color: #fff;
+    padding: 1.5rem 2rem;
+}
+.nico-header h1 { margin: 0; font-size: 1.4rem; font-weight: 600; }
+.nico-header__badge {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.15em 0.6em;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+.nico-header__sub { margin: 0.3rem 0 0; font-size: 0.9rem; opacity: 0.85; }
+
+.nico-main { max-width: 1080px; margin: 1.5rem auto; padding: 0 1.5rem; }
+
+.nico-section {
+    background: #fff;
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.nico-section__title {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    border-left: 4px solid #e26a8d;
+    padding-left: 0.7rem;
+}
+.nico-section__sub { margin: 1.2rem 0 0.6rem; font-size: 1rem; color: #444; }
+
+/* Stats */
+.nico-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.8rem;
+}
+.nico-stat {
+    background: #fdf0f4;
+    border-radius: 4px;
+    padding: 0.8rem 1rem;
+    display: flex;
+    flex-direction: column;
+}
+.nico-stat__label { font-size: 0.85rem; color: #666; }
+.nico-stat__value { font-size: 1.6rem; font-weight: 700; color: #e26a8d; margin-top: 0.2rem; }
+.nico-meta { color: #666; font-size: 0.9rem; margin: 0.4rem 0; }
+
+/* Inputs */
+.nico-input, .nico-textarea {
+    width: 100%;
+    padding: 0.55em 0.8em;
+    border: 1px solid #d0d7de;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+.nico-textarea {
+    font-family: 'SF Mono', Monaco, Consolas, monospace;
+    font-size: 12px;
+    margin-top: 0.5rem;
+}
+
+/* Buttons */
+.nico-button {
+    display: inline-block;
+    padding: 0.55em 1.2em;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+    line-height: 1.2;
+    font-family: inherit;
+    margin-right: 0.4rem;
+}
+.nico-button--primary { background: #e26a8d; color: #fff; border-color: #e26a8d; }
+.nico-button--primary:hover { background: #cf5179; }
+.nico-button--primary:disabled { background: #888; border-color: #888; cursor: not-allowed; }
+.nico-button--ghost { background: #fff; color: #e26a8d; border-color: #e26a8d; }
+.nico-button--ghost:hover { background: #fdeef3; }
+.nico-button--small { padding: 0.3em 0.7em; font-size: 0.82rem; }
+
+/* Tables */
+.nico-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.92rem; }
+.nico-table th {
+    text-align: left;
+    background: #fdf0f4;
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid #f1d9e2;
+    font-weight: 600;
+    color: #444;
+}
+.nico-table td { padding: 0.6rem 0.8rem; border-bottom: 1px solid #eee; }
+.nico-table tr:last-child td { border-bottom: none; }
+.nico-table__loading { text-align: center; color: #888; padding: 1rem; }
+
+.nico-status-pill {
+    display: inline-block;
+    padding: 0.15em 0.7em;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+.nico-status-pill--publish { background: #d4edda; color: #155724; }
+.nico-status-pill--draft { background: #fff3cd; color: #856404; }
+.nico-status-pill--pending { background: #d1ecf1; color: #0c5460; }
+.nico-status-pill--future { background: #cce5ff; color: #004085; }
+.nico-status-pill--default { background: #e2e3e5; color: #383d41; }
+
+.nico-badge-yes { color: #155724; font-weight: 600; }
+.nico-badge-no { color: #b08900; }
+
+.nico-result-pill { display: inline-block; padding: 0.15em 0.7em; border-radius: 999px; font-size: 0.78rem; }
+.nico-result-pill--success { background: #d4edda; color: #155724; }
+.nico-result-pill--failed { background: #f8d7da; color: #721c24; }
+.nico-result-pill--running { background: #fff3cd; color: #856404; }
+.nico-result-pill--default { background: #e2e3e5; color: #383d41; }
+
+/* Tools */
+.nico-tool { background: #fafbfc; border: 1px solid #e6e9ee; border-radius: 6px; padding: 1rem 1.2rem; }
+.nico-tool__row { margin: 0.6rem 0; }
+.nico-tool__result { margin-top: 0.7rem; }
+.nico-tool__result-card {
+    padding: 0.7rem 0.9rem;
+    background: #fff;
+    border: 1px solid #d4edda;
+    border-left: 4px solid #155724;
+    border-radius: 4px;
+    font-size: 0.92rem;
+}
+
+.nico-links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; }
+.nico-links a { color: #e26a8d; text-decoration: none; }
+.nico-links a:hover { text-decoration: underline; }
+
+.nico-footer { text-align: center; color: #888; font-size: 0.85rem; padding: 1.5rem; margin-top: 1rem; }
+
+.nico-toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: #333;
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 1000;
+}
+.nico-toast--visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 600px) {
+    .nico-header { padding: 1rem; }
+    .nico-section { padding: 1rem; }
+    .nico-stats { grid-template-columns: repeat(2, 1fr); }
+    .nico-table { font-size: 0.82rem; }
+    .nico-table th, .nico-table td { padding: 0.4rem 0.5rem; }
+}

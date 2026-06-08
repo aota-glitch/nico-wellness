@@ -1,0 +1,28 @@
+source:
+  type: "studio_html"
+  base_url: "https://nico-wellness.com"
+  article_root: "/article"
+  pages: []
+
+wordpress:
+  endpoint: "http://nico-wellness-com.check-xserver.jp/wp-json/wp/v2"
+  username_env: "WP_USERNAME"
+  application_password_env: "WP_APPLICATION_PASSWORD"
+
+mapping:
+  default_status: "draft"
+  default_author_id: 1
+  post_type: "post"
+  categories:
+    - "お知らせ"
+    - "むし歯"
+    - "歯列矯正"
+    - "小児矯正"
+    - "美容外科"
+  image_handling: "download_upload"
+
+runtime:
+  output_dir: "output"
+  wp_rate_limit_per_second: 2
+  image_concurrency: 3
+  user_agent: "NicoWellnessMigrator/0.1"
